@@ -332,11 +332,9 @@ textarea.input { resize: vertical; min-height: 80px; line-height: 1.45; }
   .theme-btn { margin-left: 0; }
 }
 .me-btn.on .ava { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--accent); }
-.login-btn { padding: 8px 14px; border-radius: 10px; margin-left: 8px; }
 .btn.google { background: var(--card); color: var(--ink); border: 1.5px solid var(--line); }
 .btn.google:hover { border-color: var(--ink3); filter: none; }
 .g-ok { width: 36px; height: 36px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; flex: none; }
-@media (max-width: 760px) { .login-btn { margin-left: auto; } .login-btn:not(.hide) + .me-btn { margin-left: 0; } }
 
 /* шапка на всю ширину: логотип слева, меню и профиль справа */
 header.top .wrap { max-width: none; padding-left: 28px; padding-right: 28px; }
@@ -389,16 +387,14 @@ header.top .wrap { max-width: none; padding-left: 28px; padding-right: 28px; }
 .cal-cell.hit .cal-num, .cal-cell.skip .cal-num { font-size: 10px; line-height: 1; margin-top: -1px; }
 .cal-cell.today { box-shadow: inset 0 0 0 2px var(--accent); }
 @media (prefers-reduced-motion: reduce) { .streak-btn.on .flame, .streak-big.on .flame { animation: none; } }
-@media (max-width: 760px) { .streak-btn { margin-left: auto; } .streak-btn + .me-btn, .login-btn:not(.hide) ~ .streak-btn { margin-left: 6px; } .login-btn:not(.hide) + .streak-btn { margin-left: 6px; } }
 
 /* шапка на телефоне: логотип слева, кнопки справа в одну строку */
 @media (max-width: 760px) {
   header.top .wrap { gap: 6px; }
   .logo { font-size: 16px; gap: 8px; }
   .logo small { display: none; }
-  .login-btn, .streak-btn, .me-btn, .theme-btn { margin-left: 0 !important; }
-  .login-btn:not(.hide) { margin-left: auto !important; padding: 7px 11px; font-size: 14px; }
-  .login-btn.hide + .streak-btn { margin-left: auto !important; }
+  .streak-btn, .me-btn, .theme-btn { margin-left: 0 !important; }
+  .streak-btn { margin-left: auto !important; }
 }
 @media (max-width: 430px) {
   .logo > div { display: none; }
@@ -509,7 +505,7 @@ header.top .wrap { max-width: none; padding-left: 28px; padding-right: 28px; }
 
 /* на главной меню раздела скрыто: сначала выбирают предмет */
 nav.tabs.nav-hidden { display: none !important; }
-body.on-home .login-btn:not(.hide), body.on-home .login-btn.hide + .streak-btn { margin-left: auto; }
+body.on-home .streak-btn { margin-left: auto; }
 
 /* ---------- анимированные иконки предметов ---------- */
 .sic { width: 40px; height: 40px; display: block; overflow: visible; color: var(--ink); }
@@ -670,15 +666,6 @@ body.on-home .login-btn:not(.hide), body.on-home .login-btn.hide + .streak-btn {
 .profile-grid > * { min-width: 0; }
 .answer-row .input { min-width: 0; }
 /* обязательная регистрация */
-body.gated { overflow: hidden; }
-.gate { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; overflow-y: auto; background: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--accent) 22%, var(--bg)), var(--bg)); }
-.gate-box { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; box-shadow: 0 20px 60px rgba(0, 0, 0, .25); animation: ip-in .35s ease; }
-.gate-logo { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 6px; }
-.gate-title { font-family: "Unbounded", sans-serif; font-size: 24px; margin: 12px 0 6px; }
-.gate-lead { color: var(--ink2); font-size: 15px; margin: 0 0 16px; }
-.gate-list { list-style: none; padding: 0; margin: 0 0 20px; text-align: left; display: grid; gap: 8px; font-size: 14.5px; color: var(--ink2); }
-.gate-box .answer-row { width: 100%; }
-.gate-box .hint.bad { color: var(--bad, #e03131); }
 /* профиль: две колонки — профиль и статистика | друзья; настройка — в выезжающей панели */
 .wrap:has(> #profile-page), #main:has(#profile-page) { max-width: 1180px !important; }
 .profile-grid.p3 { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) !important; gap: 18px; }
@@ -1494,7 +1481,7 @@ html.in-app input, html.in-app textarea, html.in-app [contenteditable="true"] { 
   header.top .wrap:has(> nav.tabs.nav-lite:not(.nav-hidden)) > .pts-btn, header.top .wrap:has(> nav.tabs.nav-lite:not(.nav-hidden)) > .bell-btn { margin-left: 0 !important; }
   nav.tabs.nav-lite button[data-tab="top"] { flex: none; background: var(--bg2); border-radius: 999px; padding: 5px 9px; font-size: 16px; line-height: 21px; font-weight: 800; color: var(--ink3); white-space: nowrap; }
   nav.tabs.nav-lite button[data-tab="top"].on { color: var(--ink); background: color-mix(in srgb, var(--accent) 22%, var(--bg2)); }
-  nav.tabs.nav-lite:not(.nav-hidden) ~ .login-btn:not(.hide), nav.tabs.nav-lite:not(.nav-hidden) ~ .login-btn.hide + .streak-btn { margin-left: 0 !important; }
+  nav.tabs.nav-lite:not(.nav-hidden) ~ .streak-btn { margin-left: 0 !important; }
 
   /* профиль: без описания, разделы — кнопками */
   #profile-page .p-lead { display: none; }
@@ -1543,7 +1530,6 @@ html.in-app input, html.in-app textarea, html.in-app [contenteditable="true"] { 
       <button data-tab="rules">Правила</button>
       <button data-tab="top" title="Таблица лидеров — топ-100" aria-label="Таблица лидеров">🏆<span class="tb-n"> 100</span></button>
     </nav>
-    <button class="btn soft login-btn hide" id="login-btn">Войти</button>
     <button class="streak-btn" id="streak-btn" aria-label="Огонёк — серия дней"></button>
     <button class="pts-btn" id="pts-btn" type="button" title="Звёзды — открыть магазин" aria-label="Звёзды"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><defs><linearGradient id="star-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe45c"/><stop offset="1" stop-color="#fcc419"/></linearGradient></defs><path d="M12 3.6L14.88 8.54 20.5 9.7 16.66 14.01 17.3 19.7 12 17.4 6.7 19.7 7.34 14.01 3.5 9.7 9.12 8.54Z" fill="url(#star-g)" stroke="url(#star-g)" stroke-width="2.6" stroke-linejoin="round"/></svg><b>0</b></button>
     <button class="bell-btn" id="bell-btn" type="button" title="Уведомления" aria-label="Уведомления" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 3.2a5.6 5.6 0 0 0-5.6 5.6v3.1c0 .9-.3 1.8-.9 2.5L4.4 15.8c-.6.7-.1 1.8.8 1.8h13.6c.9 0 1.4-1.1.8-1.8l-1.1-1.4a3.9 3.9 0 0 1-.9-2.5V8.8A5.6 5.6 0 0 0 12 3.2z" fill="currentColor"/><path d="M9.6 19.2a2.5 2.5 0 0 0 4.8 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="bell-n hide" id="bell-n">0</span></button>
@@ -8110,9 +8096,8 @@ var Profile = (function () {
     if (achMore && typeof Cloud !== 'undefined') setTimeout(() => Cloud.schedulePush(), 0);
     saveLocal();
   }
-  // При регистрации: имя и фото из Google, если своих нет
+  // При первом подключении Google добавляем фото, если у игрока ещё нет своего
   async function fillFromGoogle(u) {
-    // никнейм новый пользователь выбирает сам на экране регистрации (имя из Google — только подсказка)
     if (!me.photo && u.photoURL) {
       try { me.photo = await photoFromUrl(u.photoURL); } catch (e) {}
     }
@@ -8335,7 +8320,7 @@ var Profile = (function () {
    Дальше профиль и статистика синхронизируются с аккаунтом и доступны на любом устройстве. */
 var Cloud = (function () {
   const CONFIG = window.FIREBASE_CONFIG || null;
-  let auth = null, db = null, user = null, ready = false, saveTimer = null, lastError = '';
+  let auth = null, db = null, user = null, ready = false, profileLoaded = false, saveTimer = null, lastError = '';
   let beatTimer = null, inviteUnsub = null, inviteCb = null;
   let freqUnsub = null, freqOutUnsub = null, freqCb = null, freqAcceptedCb = null;
   let play = null; // «сейчас в матче»: { code, subject, mode, vs } — видно друзьям, чтобы смотреть игру
@@ -8364,18 +8349,22 @@ var Cloud = (function () {
     } catch (e) { ready = true; lastError = msg(e); emit(); return; }
     auth.getRedirectResult().catch((e) => { lastError = msg(e); emit(); });
     auth.onAuthStateChanged(async (u) => {
+      clearTimeout(saveTimer);
+      ready = false;
+      profileLoaded = false;
       user = u;
+      stopPresence();
       if (u) {
         try { await pull(); lastError = ''; } catch (e) { lastError = 'Не удалось загрузить профиль: ' + msg(e); }
-        startPresence();
-      } else stopPresence();
+        if (profileLoaded) startPresence();
+      }
       ready = true;
       emit();
     });
   }
 
   async function signIn() {
-    if (!available()) throw new Error('Вход через Google не настроен');
+    if (!auth) throw new Error('Вход через Google не настроен');
     const p = new firebase.auth.GoogleAuthProvider();
     p.setCustomParameters({ prompt: 'select_account' });
     try {
@@ -8391,7 +8380,7 @@ var Cloud = (function () {
     clearTimeout(saveTimer);
     await goOffline();
     stopPresence();
-    if (user) { try { await push(); } catch (e) {} }
+    if (profileLoaded) { try { await push(); } catch (e) {} }
     await auth.signOut();
     Profile.resetLocal();
     emit();
@@ -8401,17 +8390,13 @@ var Cloud = (function () {
 
   async function pull() {
     const snap = await ref().get();
-    if (snap.exists) {
-      Profile.applyCloud(snap.data());
-      Profile.me.isNew = false;
-    } else {
-      // регистрация: берём текущий профиль, имя и фото — из Google, если своих нет
-      await Profile.fillFromGoogle(user);
-      Profile.me.isNew = true;
-    }
+    if (snap.exists) Profile.applyCloud(snap.data());
+    else await Profile.fillFromGoogle(user); // новый аккаунт получает текущий профиль из браузера
     if (!Profile.me.tag) await claimTag();
     await claimGrant();
+    profileLoaded = true;
     await push();
+    Profile.me.isNew = !snap.exists;
   }
   // подарок звёзд: сначала удаляем документ (чтобы не начислить дважды), потом добавляем звёзды
   async function claimGrant() {
@@ -8623,7 +8608,7 @@ var Cloud = (function () {
   }
 
   function schedulePush() {
-    if (!user) return;
+    if (!profileLoaded) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => { push().catch((e) => { lastError = 'Не удалось сохранить в аккаунт: ' + msg(e); emit(); }); }, 900);
   }
@@ -8635,7 +8620,7 @@ var Cloud = (function () {
     on: (f) => subs.push(f),
     get available() { return available(); },
     get ready() { return ready; },
-    get user() { return user; },
+    get user() { return ready ? user : null; },
     get error() { return lastError; },
     clearError() { lastError = ''; },
   };
@@ -9801,8 +9786,6 @@ var WinFx = (function () {
     }
     const b = $('#me-btn');
     if (b) { b.innerHTML = Profile.avatar(Profile.shared(), 34); b.classList.toggle('on', app.tab === 'profile'); }
-    const l = $('#login-btn');
-    if (l) l.classList.toggle('hide', !(Cloud.available && Cloud.ready && !Cloud.user));
     const sb = $('#streak-btn');
     if (sb) {
       const s = Profile.streak();
@@ -9947,18 +9930,19 @@ var WinFx = (function () {
         <div class="hint acc-hint">Профиль и статистика сохраняются в аккаунте — войдите с любого устройства, и всё будет на месте.</div>${err}`;
     }
     return `<h3>Аккаунт</h3>
-      <p class="muted" style="margin:0 0 14px;font-size:14px">Войдите через Google, чтобы профиль и статистика сохранялись в аккаунте и были доступны на телефоне и компьютере. Первый вход — это и есть регистрация.</p>
-      <button class="btn google wide" id="login">${GOOGLE_G} Войти через Google</button>${err}`;
-  }
-
-  async function doLogin() {
-    Cloud.clearError();
-    try { await Cloud.signIn(); }
-    catch (e) { toast(e.message || 'Не удалось войти'); }
+      <p class="muted" style="margin:0 0 14px;font-size:14px">Привяжите Google, чтобы синхронизировать профиль и прогресс между устройствами.</p>
+      <button type="button" class="btn google wide" id="login">${GOOGLE_G} Привязать Google</button>${err}`;
   }
 
   function bindAccount() {
-    if ($('#login')) $('#login').onclick = doLogin;
+    const login = $('#login');
+    if (login) login.onclick = async () => {
+      login.disabled = true;
+      Cloud.clearError();
+      try { await Cloud.signIn(); }
+      catch (e) { toast(e.message || 'Не удалось привязать Google'); }
+      finally { login.disabled = false; }
+    };
     if ($('#logout')) $('#logout').onclick = async () => {
       if (app.game && app.game.mode !== 'solo' && app.game.S && app.game.S.phase !== 'over') { toast('Сначала завершите дуэль'); return; }
       await Cloud.signOut();
@@ -9968,11 +9952,11 @@ var WinFx = (function () {
   }
 
   function onCloudChange() {
-    app.name = Profile.me.name || '';
+    if (Profile.me.name) app.name = Profile.me.name;
     renderHeaderAvatar();
     updateBell();
     if (!Cloud.user) closeBell();
-    updateGate();
+    if (app.tab === 'top') loadTop(false);
     if (!app.game && (app.tab === 'duel' || app.tab === 'trio' || app.tab === 'solo') && !$('[data-first-name]:focus')) render();
     if (Cloud.user && Profile.me.isNew) { Profile.me.isNew = false; toast('Аккаунт создан! Профиль сохранён в Google-аккаунте'); }
     if (app.tab === 'profile' && !(app.game && app.tab === gameTabOf(app.game))) renderProfile();
@@ -10218,7 +10202,7 @@ var WinFx = (function () {
     main().innerHTML = `
       <div id="profile-page">
       <h1>Мой профиль</h1>
-      <p class="lead p-lead">Так вас увидит соперник в дуэли и друзья по вашему ID. ${Cloud.user ? 'Профиль сохраняется в вашем Google-аккаунте.' : 'Без входа профиль хранится только в этом браузере. Войдите через Google, чтобы получить свой ID и добавлять друзей.'}</p>
+      <p class="lead p-lead">Так вас увидит соперник в дуэли и друзья по вашему ID. ${Cloud.user ? 'Профиль сохраняется в вашем Google-аккаунте.' : 'Пока профиль и прогресс хранятся в этом браузере.'}</p>
       <div class="pe-back${app.profEdit ? ' open' : ''}" id="pe-back"></div>
       <aside class="pe-drawer${app.profEdit ? ' open' : ''}" id="pe-drawer" role="dialog" aria-modal="true" aria-label="Настройка профиля"${app.profEdit ? '' : ' inert'}>
         <div class="pe-head"><h2>✏️ Настройка профиля</h2><button type="button" class="modal-x" id="pe-close" aria-label="Закрыть">×</button></div>
@@ -10268,6 +10252,7 @@ var WinFx = (function () {
             <div class="pv-btns"><button type="button" class="btn soft" id="view-me">👁 Посмотреть профиль</button><button type="button" class="btn soft" id="inv-btn">🎒 Инвентарь</button></div>
           </section>
           <div class="pm-tabs" role="tablist" aria-label="Разделы профиля">${[['stats', '📊 Статистика'], ['friends', '👥 Друзья'], ['ach', '🏅 Достижения']].map(([id, t]) => `<button type="button" role="tab" data-ptab="${id}" aria-selected="${(app.ptab || 'stats') === id}" class="${(app.ptab || 'stats') === id ? 'on' : ''}">${t}</button>`).join('')}</div>
+          ${Cloud.available ? `<section class="card" id="acc-card">${accountHTML()}</section>` : ''}
           <section class="card ps-stats">
             <h3>Статистика</h3>
             <div class="pstats" id="my-stats"${tileAttr(Profile.me)}>
@@ -10291,7 +10276,6 @@ var WinFx = (function () {
         <div class="stack p3-fr">
           <div class="p3-cap">👥 Друзья</div>
           <section class="card" id="friends-card">${friendsCardHTML()}</section>
-          ${Cloud.available ? `<section class="card" id="acc-card">${accountHTML()}</section>` : ''}
         </div>
       </div>
       </div>`;
@@ -10369,50 +10353,6 @@ var WinFx = (function () {
       });
     };
     if ($('#photo-del')) $('#photo-del').onclick = () => { Profile.me.photo = null; Profile.save(); renderProfile(); renderHeaderAvatar(); };
-  }
-
-  /* ---------- обязательная регистрация: вход через Google и никнейм ---------- */
-  function updateGate() {
-    let el = $('#gate');
-    const need = Cloud.available && (!Cloud.ready || !Cloud.user || !String(Profile.me.name || '').trim());
-    document.body.classList.toggle('gated', !!need);
-    if (!need) { if (el) el.remove(); app.gateMode = null; return; }
-    const mode = !Cloud.ready ? 'wait' : !Cloud.user ? 'login' : 'nick';
-    if (el && app.gateMode === mode && mode !== 'login') return;
-    if (!el) { el = document.createElement('div'); el.id = 'gate'; el.className = 'gate'; document.body.appendChild(el); }
-    app.gateMode = mode;
-    const li = $('.logo img');
-    const logo = li ? `<img class="gate-logo" src="${li.src}" alt="" width="64" height="64">` : '';
-    if (mode === 'wait') { el.innerHTML = `<div class="gate-box">${logo}<div class="waiting" style="justify-content:center;margin-top:10px"><span class="dot-pulse"></span> Загружаем…</div></div>`; return; }
-    if (mode === 'login') {
-      const err = Cloud.error ? `<div class="notice bad" style="margin-top:12px">${esc(Cloud.error)}</div>` : '';
-      el.innerHTML = `<div class="gate-box">${logo}
-        <h1 class="gate-title">ЕГЭ Дуэль</h1>
-        <p class="gate-lead">Чтобы начать, войдите через Google — это и есть регистрация, займёт пару секунд.</p>
-        <ul class="gate-list"><li>⚔️ Дуэли с друзьями и соло-тренировки</li><li>📈 Статистика и огонёк сохраняются в аккаунте</li><li>📱 Прогресс доступен на телефоне и компьютере</li></ul>
-        <button class="btn google wide" id="gate-login">${GOOGLE_G} Войти через Google</button>${err}</div>`;
-      $('#gate-login').onclick = async () => { const b = $('#gate-login'); b.disabled = true; await doLogin(); const b2 = $('#gate-login'); if (b2) b2.disabled = false; };
-      return;
-    }
-    const sug = String((Cloud.user && Cloud.user.displayName) || '').replace(/\s+/g, ' ').trim().slice(0, 24);
-    el.innerHTML = `<div class="gate-box">${Profile.avatar(Profile.shared(), 72)}
-      <h1 class="gate-title">Придумайте никнейм</h1>
-      <p class="gate-lead">Его увидят соперники и друзья. Потом менять никнейм можно раз в неделю.</p>
-      <div class="answer-row"><input class="input" id="gate-nick" maxlength="24" placeholder="Например, mathking" value="${esc(sug)}" autocomplete="off"><button type="button" class="btn" id="gate-ok">Готово</button></div>
-      <div class="hint" id="gate-err" style="margin-top:8px">От 2 до 24 символов.</div>
-      <button type="button" class="link" id="gate-out" style="margin-top:14px">Войти в другой аккаунт</button></div>`;
-    const inp = $('#gate-nick');
-    const go = () => {
-      const err = Profile.setNick(inp.value);
-      if (err) { $('#gate-err').textContent = err; $('#gate-err').classList.add('bad'); inp.focus(); return; }
-      app.name = Profile.me.name;
-      updateGate(); renderHeaderAvatar(); app.rendered = null; render();
-      toast('Добро пожаловать, ' + Profile.me.name + '!');
-    };
-    $('#gate-ok').onclick = go;
-    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
-    $('#gate-out').onclick = async () => { await Cloud.signOut(); app.name = ''; };
-    setTimeout(() => { inp.focus(); inp.select(); }, 50);
   }
 
   /* ---------- кадрирование аватара: масштаб + перетаскивание в круге ---------- */
@@ -10593,7 +10533,7 @@ var WinFx = (function () {
     return `<div class="bn-text"><b>${esc(name)}</b>${tag ? ' <span class="muted">#' + esc(tag) + '</span>' : ''}</div>`;
   }
   function bellHTML() {
-    if (!Cloud.user) return `<div class="bn-head">Уведомления</div>${patchHTML()}<div class="bn-empty">Войдите через Google, чтобы получать заявки в друзья и приглашения в дуэль.</div>`;
+    if (!Cloud.user) return `<div class="bn-head">Уведомления</div>${patchHTML()}<div class="bn-empty">Заявки в друзья и приглашения появятся после привязки Google в профиле.</div>`;
     const reqs = freqList.map((r) => `<div class="bn-item">
         <div class="bn-what">👤 Хочет добавить вас в друзья</div>
         ${bnCard(r.from, r.name, r.tag)}
@@ -10708,7 +10648,7 @@ var WinFx = (function () {
 
   function friendsCardHTML() {
     if (!Cloud.available) return '<h3>Друзья</h3><p class="muted" style="margin:0">Друзья доступны только на сайте с подключённым входом через Google.</p>';
-    if (!Cloud.user) return `<h3>Друзья</h3><p class="muted" style="margin:0 0 12px;font-size:14px">Войдите через Google — вы получите свой уникальный ID и сможете находить друзей по их ID.</p><button class="btn google wide" id="login2">${GOOGLE_G} Войти через Google</button>`;
+    if (!Cloud.user) return '<h3>Друзья</h3><p class="muted" style="margin:0">Привяжите Google в профиле, чтобы получить свой ID и добавлять друзей.</p>';
     const tag = Profile.me.tag;
     return `<div class="row" style="align-items:center"><h3 style="margin:0">Друзья</h3><span class="sp"></span><button type="button" class="btn" id="add-friend">＋ Добавить друга</button></div>
       <div class="my-tag">Ваш ID: ${tag ? `<b>#${esc(tag)}</b> <button type="button" class="link" id="copy-tag">Скопировать</button>` : '<span class="muted">выдаётся…</span>'}</div>
@@ -10756,7 +10696,6 @@ var WinFx = (function () {
   }
 
   function bindFriends() {
-    if ($('#login2')) $('#login2').onclick = doLogin;
     if ($('#copy-tag')) $('#copy-tag').onclick = () => copy('#' + Profile.me.tag);
     if ($('#add-friend')) $('#add-friend').onclick = openFindModal;
     loadFriends();
@@ -10883,7 +10822,7 @@ var WinFx = (function () {
   }
 
   function nameField(id) {
-    if (Profile.me.name) return ''; // никнейм задаётся при регистрации и меняется в профиле
+    if (Profile.me.name) return ''; // уже заданный никнейм можно поменять в профиле
     return `<div class="field"><label for="${id}">Придумайте никнейм</label><input class="input" id="${id}" maxlength="24" placeholder="Например, mathking" value="${esc(app.name)}" data-first-name autocomplete="off"></div>`;
   }
 
@@ -11280,7 +11219,7 @@ var WinFx = (function () {
       <div class="subjects">
         ${SUBJECTS.map((s) => `<button type="button" class="subject" data-subject="${s.id}" style="--sc:${s.color}"><span class="subject-ic">${SubjectIcons[s.id] || s.icon}</span><span class="subject-name">${esc(s.name)}</span><span class="subject-note">${esc(s.note)}</span><span class="subject-go">→</span></button>`).join('')}
       </div>`;
-    if (!app.homeIntroDone && !document.body.classList.contains('gated')) { app.homeIntroDone = true; requestAnimationFrame(playHomeIntro); }
+    if (!app.homeIntroDone) { app.homeIntroDone = true; requestAnimationFrame(playHomeIntro); }
     $$('[data-go]').forEach((b) => (b.onclick = () => { app.tab = b.dataset.go; render(); }));
     $$('[data-subject]').forEach((b) => (b.onclick = () => {
       app.soonSubject = SUBJECTS.find((s) => s.id === b.dataset.subject);
@@ -11729,7 +11668,7 @@ var WinFx = (function () {
   async function loadTop(force) {
     const box = $('#top-list');
     if (!box) return;
-    if (!Cloud.available || !Cloud.user) { box.innerHTML = '<p class="muted" style="margin:0">Войдите через Google, чтобы видеть таблицу лидеров.</p>'; return; }
+    if (!Cloud.available || !Cloud.user) { box.innerHTML = '<p class="muted" style="margin:0">Таблица лидеров доступна после привязки Google в профиле.</p>'; return; }
     try {
       let list = app.topCache && !force && Date.now() - app.topAt < 60000 ? app.topCache : null;
       if (!list) { list = await Cloud.leaderboard(); app.topCache = list; app.topAt = Date.now(); }
@@ -12511,7 +12450,6 @@ var WinFx = (function () {
     setTimeout(() => { movePill(); const p = $('.tab-pill'); if (p) p.classList.add('anim'); }, 60);
     $('.logo').onclick = () => { if (app.tab === 'home') return; app.tab = 'home'; render(); animatePage(); window.scrollTo(0, 0); };
     $('#me-btn').onclick = () => { if (app.tab === 'profile') return; app.tab = 'profile'; render(); animatePage(); window.scrollTo(0, 0); };
-    $('#login-btn').onclick = doLogin;
     $('#streak-btn').onclick = openStreak;
     window.addEventListener('egeduel:gift', (e) => { toast('🎁 Вам начислено ' + e.detail + ' ⭐'); bumpStars(e.detail); if (app.tab === 'shop') renderShop(); });
     $('#pts-btn').onclick = () => { if (app.tab === 'shop') return; app.tab = 'shop'; render(); animatePage(); window.scrollTo(0, 0); };
@@ -12530,7 +12468,6 @@ var WinFx = (function () {
     updateBell();
     setInterval(renderHeaderAvatar, 60000); // смена суток
     Cloud.on(onCloudChange);
-    updateGate();
     Cloud.init();
     const tb = $('#theme');
     const applyTheme = (t) => { if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); };
@@ -12581,7 +12518,7 @@ var WinFx = (function () {
       if (g && g.mode !== 'solo' && g.S && g.S.phase !== 'over' && g.S.phase !== 'lobby') { e.preventDefault(); e.returnValue = ''; }
     });
   }
-  window.EGEApp = { rerender: () => { app.rendered = null; render(); }, gate: () => updateGate(), _app: app };
+  window.EGEApp = { rerender: () => { app.rendered = null; render(); }, _app: app };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
